@@ -1,156 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ridgetech — Salesforce delivery for teams that ship</title>
-<meta name="description" content="Ridgetech builds and maintains Salesforce platforms for companies whose revenue depends on them.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ridgetech implements Salesforce, connects business systems, and builds tools for sales, service, and marketing teams.">
+<link rel="canonical" href="https://www.ridgetech.io/">
+<title>Ridgetech — Sales, Service &amp; Marketing Technology</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marketing-assets/site.ee03629fdd69.css">
+<noscript><style>.fade-in{opacity:1;transform:none}</style></noscript>
 <style>
-  :root{
-    --ink:#0E2A2B;
-    --ink-soft:#3F6A63;
-    --paper:#F4F6F3;
-    --paper-deep:#E7ECE7;
-    --contour:#C4D3CC;
-    --amber:#E8A33D;
-    --amber-deep:#B87A1E;
-    --rule:rgba(14,42,43,.14);
-    --measure:68ch;
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Public Sans",system-ui,sans-serif;
-    font-size:17px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  .wrap{width:min(1180px,92vw);margin-inline:auto;}
-
-  .eyebrow{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:.72rem;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    display:flex;align-items:center;gap:.7rem;
-    margin:0;
-  }
-  .eyebrow::after{content:"";height:1px;flex:1;background:var(--rule);}
-
-  h1,h2,h3{
-    font-family:"Bricolage Grotesque",system-ui,sans-serif;
-    font-weight:800;
-    line-height:1.02;
-    letter-spacing:-.025em;
-    margin:0;
-  }
-
-  header{
-    position:sticky;top:0;z-index:40;
-    background:rgba(244,246,243,.86);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--rule);
-  }
-  .bar{display:flex;align-items:center;justify-content:space-between;padding:1.05rem 0;}
-  .logo{display:flex;align-items:center;gap:.6rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.03em;}
-  .logo svg{display:block;}
-  nav{display:flex;gap:2rem;align-items:center;}
-  nav a{
-    color:var(--ink);text-decoration:none;font-size:.93rem;font-weight:500;
-    padding-bottom:2px;border-bottom:1.5px solid transparent;transition:border-color .18s;
-  }
-  nav a:hover,nav a:focus-visible{border-color:var(--amber);}
-  @media(max-width:760px){nav{display:none;}}
-
-  .hero{position:relative;padding:6.5rem 0 5rem;overflow:hidden;}
-  .topo{
-    position:absolute;inset:0;width:100%;height:100%;
-    pointer-events:none;opacity:.9;
-  }
-  .topo path{fill:none;stroke:var(--contour);stroke-width:1.15;}
-  .topo path.lit{stroke:var(--amber);stroke-width:1.6;opacity:.55;}
-  .hero .wrap{position:relative;z-index:2;}
-  h1{font-size:clamp(2.9rem,7.4vw,5.6rem);max-width:16ch;margin:1.6rem 0 0;}
-  h1 em{font-style:normal;color:var(--ink-soft);}
-  .lede{font-size:clamp(1.05rem,1.9vw,1.3rem);max-width:52ch;margin:1.7rem 0 0;color:var(--ink-soft);}
-
-  .cta-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.4rem;align-items:center;}
-  .btn{
-    display:inline-flex;align-items:center;gap:.6rem;
-    font-family:"Public Sans",sans-serif;font-weight:600;font-size:.97rem;
-    padding:.85rem 1.5rem;border-radius:2px;text-decoration:none;
-    border:1.5px solid var(--ink);cursor:pointer;transition:transform .16s,background .16s,color .16s,border-color .16s;
-  }
-  .btn-primary{background:var(--ink);color:var(--paper);}
-  .btn-primary:hover{background:var(--amber-deep);border-color:var(--amber-deep);transform:translateY(-1px);}
-  .btn-ghost{background:transparent;color:var(--ink);}
-  .btn-ghost:hover{background:var(--paper-deep);transform:translateY(-1px);}
-  .hint{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-soft);}
-
-  section{padding:5.5rem 0;border-top:1px solid var(--rule);}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
-  @media(max-width:860px){.grid{grid-template-columns:1fr;gap:2.2rem;}}
-  h2{font-size:clamp(1.9rem,3.6vw,2.9rem);max-width:18ch;margin-top:1.4rem;}
-  .body-copy{max-width:var(--measure);color:var(--ink-soft);}
-  .body-copy p{margin:0;}
-  .body-copy p+p{margin-top:1rem;}
-
-  .stages{list-style:none;margin:2.5rem 0 0;padding:0;}
-  .stage{
-    display:grid;grid-template-columns:7.5rem 1fr;gap:1.6rem;
-    padding:1.5rem 0;border-top:1px solid var(--rule);
-  }
-  .stage:last-child{border-bottom:1px solid var(--rule);}
-  .elev{
-    font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;
-    color:var(--amber-deep);padding-top:.25rem;
-  }
-  .stage h3{font-size:1.22rem;font-weight:600;letter-spacing:-.01em;}
-  .stage p{margin:.45rem 0 0;color:var(--ink-soft);font-size:.97rem;max-width:56ch;}
-  @media(max-width:600px){.stage{grid-template-columns:1fr;gap:.35rem;}}
-
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
-  @media(max-width:860px){.cards{grid-template-columns:1fr;}}
-  .card{
-    background:var(--paper-deep);padding:1.9rem;border-radius:3px;
-    border:1px solid transparent;transition:border-color .2s,transform .2s;
-  }
-  .card:hover{border-color:var(--contour);transform:translateY(-2px);}
-  .card h3{font-size:1.06rem;font-weight:600;letter-spacing:-.005em;}
-  .card p{margin:.6rem 0 0;font-size:.94rem;color:var(--ink-soft);}
-  .card .tick{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--amber-deep);letter-spacing:.1em;margin:0;}
-
-  .band{background:var(--ink);color:var(--paper);border-top:none;}
-  .band h2{color:var(--paper);}
-  .band .body-copy{color:rgba(244,246,243,.72);}
-  .band .eyebrow{color:rgba(244,246,243,.6);}
-  .band .eyebrow::after{background:rgba(244,246,243,.22);}
-  .band .btn-primary{background:var(--amber);color:var(--ink);border-color:var(--amber);}
-  .band .btn-primary:hover{background:var(--paper);border-color:var(--paper);}
-
-  footer{padding:2.5rem 0;border-top:1px solid var(--rule);}
-  .foot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.85rem;color:var(--ink-soft);}
-  .foot a{color:var(--ink-soft);}
-
-  :focus-visible{outline:2.5px solid var(--amber-deep);outline-offset:3px;}
-
-  @media(prefers-reduced-motion:no-preference){
-    .rise{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
-    .rise.in{opacity:1;transform:none;}
-    .topo path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.4s ease forwards;}
-    @keyframes draw{to{stroke-dashoffset:0;}}
-  }
-
-  /* ---- Mango chat window: bigger, rounded, soft shadow ---- */
+  /* ---- Mango (Agentforce) chat window: bigger, rounded, soft shadow ---- */
   .embeddedMessagingFrame.isMaximized,
   iframe[class*="embeddedMessagingFrame"][class*="isMaximized"]{
     width:440px !important;
@@ -159,7 +21,7 @@
     right:24px !important;
     bottom:24px !important;
     border-radius:16px !important;
-    box-shadow:0 24px 60px -12px rgba(14,42,43,.35), 0 0 0 1px rgba(14,42,43,.08) !important;
+    box-shadow:0 24px 60px -12px rgba(10,10,10,.35), 0 0 0 1px rgba(10,10,10,.08) !important;
     overflow:hidden;
   }
   /* ---- Mango chat window: full screen on phones ---- */
@@ -173,183 +35,509 @@
       border-radius:0 !important;
     }
   }
-  /* ---- Mango chat launcher bubble in brand colors ---- */
+  /* ---- Mango chat launcher bubble in Ridgetech colors ---- */
   .embeddedMessagingConversationButton{
-    background:var(--ink) !important;
-    box-shadow:0 10px 30px -8px rgba(14,42,43,.5) !important;
+    background:var(--fg) !important;
+    box-shadow:0 10px 30px -8px rgba(10,10,10,.5) !important;
     transition:background .18s, transform .18s !important;
   }
   .embeddedMessagingConversationButton:hover{
-    background:var(--amber-deep) !important;
+    background:var(--accent) !important;
     transform:translateY(-2px);
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <div class="logo">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-        <path d="M1 17 L7 6 L11 12 L15 4 L21 17" fill="none" stroke="#0E2A2B" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-      Ridgetech
-    </div>
-    <nav>
-      <a href="#work">What we do</a>
-      <a href="#how">How we work</a>
-      <a href="#contact">Talk to us</a>
-    </nav>
-  </div>
-</header>
+<canvas id="topo-canvas" aria-hidden="true"></canvas>
 
-<div class="hero">
-  <svg class="topo" viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path d="M-40 520 C 220 470, 380 560, 620 500 S 1080 420, 1440 480"/>
-    <path d="M-40 462 C 240 410, 400 505, 640 440 S 1090 358, 1440 420"/>
-    <path class="lit" d="M-40 404 C 260 350, 420 450, 660 380 S 1100 296, 1440 360"/>
-    <path d="M-40 346 C 280 292, 440 394, 680 320 S 1110 236, 1440 300"/>
-    <path d="M-40 288 C 300 236, 460 338, 700 262 S 1120 178, 1440 242"/>
-    <path d="M-40 230 C 320 180, 480 282, 720 204 S 1130 120, 1440 184"/>
-    <path d="M-40 172 C 340 124, 500 226, 740 146 S 1140 62, 1440 126"/>
-  </svg>
-
-  <div class="wrap">
-    <p class="eyebrow">Salesforce delivery · Est. 2019</p>
-    <h1>We build the systems your revenue <em>actually runs on.</em></h1>
-    <p class="lede">Ridgetech designs, builds, and maintains Salesforce platforms for companies where a broken integration means a lost quarter. Apex, Agentforce, and the operational discipline to keep it standing.</p>
-    <div class="cta-row">
-      <button class="btn btn-primary" onclick="openMango()">Talk to Mango</button>
-      <a class="btn btn-ghost" href="#work">See what we do</a>
-      <span class="hint">chat widget · bottom right</span>
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" href="./" aria-label="Ridgetech">
+        <img class="nav-logo-img" src="assets/Ridgetech_Logo_FullLockup.png" alt="Ridgetech">
+        <span class="nav-logo-fallback">
+          <span class="nav-logo-box">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <polygon points="8,1 15,14 1,14" fill="#0a0a0a"/>
+              <line x1="4.5" y1="10.5" x2="11.5" y2="4"  stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>
+              <line x1="11.5" y1="10.5" x2="4.5" y2="4"  stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </span>
+          <span class="nav-wordmark">Ridgetech</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#solutions">Solutions</a>
+        <a class="nav-link" href="#integrations">Integrations</a>
+        <a class="nav-link" href="#industries">Industries</a>
+        <a class="nav-link" href="#team">Team</a>
+      </div>
+      <a class="btn-schedule" id="nav-schedule" href="https://calendar.app.google/HsCMgJDZrYzJUjxv6">Let's Talk</a>
     </div>
   </div>
-</div>
+</nav>
 
-<section id="work">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <p class="eyebrow">What we do</p>
-        <h2>Four practices, one delivery standard.</h2>
-      </div>
-      <div class="body-copy">
-        <p>Most Salesforce work fails quietly — a trigger that skips bulk records, an integration that drops retries, a handover doc nobody wrote. We build to a written internal standard and hand over the documentation that lets your team run it without us.</p>
-      </div>
-    </div>
+<main>
 
-    <div class="cards">
-      <div class="card rise">
-        <p class="tick">01 / PLATFORM</p>
-        <h3>Apex &amp; automation</h3>
-        <p>Triggers, batch jobs, and async processing built for volume. Governor limits designed around, not discovered in production.</p>
-      </div>
-      <div class="card rise">
-        <p class="tick">02 / AGENTS</p>
-        <h3>Agentforce</h3>
-        <p>Conversational agents grounded in real actions. The model orchestrates; deterministic code does the work that matters.</p>
-      </div>
-      <div class="card rise">
-        <p class="tick">03 / INTEGRATION</p>
-        <h3>Systems that talk</h3>
-        <p>Google Workspace, Slack, Linear, and whatever else your stack runs on — with retry logic and failure alerting from day one.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <p class="eyebrow">How we work</p>
-        <h2>Every engagement climbs the same way.</h2>
-      </div>
-      <div class="body-copy">
-        <p>The stages below run in order, and each one has a deliverable you can hold. We don't start building until the design document is signed, and we don't call it done until the runbook is in your hands.</p>
-      </div>
-    </div>
-
-    <ol class="stages">
-      <li class="stage rise">
-        <span class="elev">STAGE 01</span>
-        <div>
-          <h3>Discovery</h3>
-          <p>Two weeks with your team and your org. We map what exists, what's load-bearing, and what everyone has quietly stopped trusting.</p>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-main fade-in delay-1">
+        <h1>Scaling <strong>new heights</strong> in <span class="nowrap">sales, service &amp; marketing</span> technology.</h1>
+        <p class="hero-desc">We implement Salesforce, connect business systems, and build tools for sales, service, and marketing teams.</p>
+        <div class="hero-cta-group">
+          <a class="btn-primary" id="hero-schedule" href="https://calendar.app.google/HsCMgJDZrYzJUjxv6">Schedule time with us &rarr;</a>
         </div>
-      </li>
-      <li class="stage rise">
-        <span class="elev">STAGE 02</span>
-        <div>
-          <h3>Solution design</h3>
-          <p>A written design document covering data model, integration contracts, failure modes, and the security review answers before anyone asks them.</p>
-        </div>
-      </li>
-      <li class="stage rise">
-        <span class="elev">STAGE 03</span>
-        <div>
-          <h3>Build</h3>
-          <p>Two-week increments against a shared board. Test coverage is written alongside the code, not retrofitted the week before release.</p>
-        </div>
-      </li>
-      <li class="stage rise">
-        <span class="elev">STAGE 04</span>
-        <div>
-          <h3>Handover</h3>
-          <p>Runbook, field mapping sheet, release notes, and a working session with the team who inherits it. Then we're a phone call, not a dependency.</p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="band" id="contact">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <p class="eyebrow">Talk to us</p>
-        <h2>Start with a thirty-minute call.</h2>
       </div>
-      <div class="body-copy">
-        <p>Tell Mango what you're trying to build. It'll find the next open slot with one of our engineers and send you a calendar invite before you close the tab.</p>
-        <div class="cta-row">
-          <button class="btn btn-primary" onclick="openMango()">Open the chat</button>
+      <div class="hero-side fade-in delay-2">
+        <div class="orbit-wrap">
+
+          <div class="hero-constellation" id="hero-constellation">
+            <svg class="hcon-links" aria-hidden="true">
+              <defs>
+                <filter id="hconGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3.2" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g class="hcon-lines" filter="url(#hconGlow)" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"></g>
+              <g class="hcon-dots" filter="url(#hconGlow)" fill="#dbeafe"></g>
+            </svg>
+
+
+            <div class="hcon-node hcon-sf" data-r="30">
+              <img src="assets/Salesforce.com_logo.svg.png" alt="Salesforce">
+            </div>
+
+            <div class="hcon-node hcon-claude" data-r="30">
+              <img src="assets/claude-logo-png_seeklogo-554534.png" alt="Claude">
+            </div>
+            <div class="hcon-node" data-r="24"><img src="assets/stripe.png" alt="Stripe"></div>
+            <div class="hcon-node" data-r="24"><img src="assets/twilio-logo-png-transparent.png" alt="Twilio"></div>
+            <div class="hcon-node" data-r="24"><img src="assets/ADP-logo.png" alt="ADP"></div>
+            <div class="hcon-node" data-r="24"><img src="assets/DOCU-60cafc67.png" alt="DocuSign"></div>
+            <div class="hcon-node" data-r="24"><img src="assets/Microsoft_icon.svg.png" alt="Microsoft"></div>
+            <div class="hcon-node" data-r="24"><img src="assets/netsuite.svg" alt="NetSuite"></div>
+            <div class="hcon-node" data-r="24"><img src="assets/linear.webp" alt="Linear"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<section class="metrics-band">
+  <div class="container">
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" data-count="450" data-suffix="+">450+</div><div class="hero-stat-label">Clients</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="800" data-suffix="+">800+</div><div class="hero-stat-label">Projects</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="25" data-suffix="+">25+</div><div class="hero-stat-label">Salesforce Certifications</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="15" data-suffix="+">15+</div><div class="hero-stat-label">Claude Certifications</div></div>
+    </div>
+    <div class="metrics-badges">
+      <img src="assets/salesforce-partner-logo.png" alt="Salesforce Partner">
+      <img src="assets/claude-partner-network.svg" alt="Claude Partner Network">
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark section-heavy" id="solutions">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">Our <strong>solutions</strong></div>
+    </div>
+    <div class="solutions-grid" id="solutions-grid"><div class="solution-card fade-in"><div class="solution-name">Salesforce Implementation</div><p class="solution-desc">Sales, Service, Field Service, and Experience Cloud configured for your teams and business processes.</p></div><div class="solution-card fade-in"><div class="solution-name">AI</div><p class="solution-desc">Claude and Agentforce connected to your workflows for routing, summaries, and routine tasks.</p></div><div class="solution-card fade-in"><div class="solution-name">Systems Integration</div><p class="solution-desc">Connect Salesforce with your ERP, billing, payroll, payments, and communication tools.</p></div><div class="solution-card fade-in"><div class="solution-name">Managed Services</div><p class="solution-desc">Ongoing Salesforce administration, maintenance, and improvements from a dedicated team.</p></div><div class="solution-card fade-in"><div class="solution-name">Marketing Automation</div><p class="solution-desc">Campaign operations, lead routing, and reporting that connect marketing with sales.</p></div><div class="solution-card fade-in"><div class="solution-name">Product Development</div><p class="solution-desc">Customer portals, internal tools, and Salesforce applications built for your business.</p></div></div>
+  </div>
+</section>
+
+<section class="section section-heavy" id="integrations">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">Integrations we <strong>handle</strong></div>
+    </div>
+  </div>
+  <div class="carousel-wrap fade-in delay-1">
+    <div class="carousel-track" id="carousel-track"><div class="carousel-item"><img class="carousel-logo" src="assets/netsuite.svg" alt="" loading="lazy" decoding="async"><span class="carousel-label">NetSuite</span></div><div class="carousel-item"><span class="carousel-label">Sage Intacct</span></div><div class="carousel-item"><img class="carousel-logo" src="assets/Microsoft_icon.svg.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">Microsoft Dynamics</span></div><div class="carousel-item"><span class="carousel-label">Acumatica</span></div><div class="carousel-item"><span class="carousel-label">QuickBooks</span></div><div class="carousel-item"><img class="carousel-logo" src="assets/stripe.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">Stripe</span></div><div class="carousel-item"><span class="carousel-label">Authorize.net</span></div><div class="carousel-item"><span class="carousel-label">Bill.com</span></div><div class="carousel-item"><img class="carousel-logo" src="assets/DOCU-60cafc67.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">DocuSign</span></div><div class="carousel-item"><span class="carousel-label">PandaDoc</span></div><div class="carousel-item"><span class="carousel-label">Conga</span></div><div class="carousel-item"><span class="carousel-label">Adobe</span></div><div class="carousel-item"><img class="carousel-logo" src="assets/twilio-logo-png-transparent.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">Twilio</span></div><div class="carousel-item"><span class="carousel-label">Dialpad</span></div><div class="carousel-item"><span class="carousel-label">Amazon Connect</span></div><div class="carousel-item"><span class="carousel-label">RingCentral</span></div><div class="carousel-item"><span class="carousel-label">Five9</span></div><div class="carousel-item"><span class="carousel-label">HubSpot</span></div><div class="carousel-item"><span class="carousel-label">Marketo</span></div><div class="carousel-item"><span class="carousel-label">Mailchimp</span></div><div class="carousel-item"><img class="carousel-logo" src="assets/ADP-logo.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">ADP</span></div><div class="carousel-item"><span class="carousel-label">Workday</span></div><div class="carousel-item"><span class="carousel-label">Rippling</span></div><div class="carousel-item"><span class="carousel-label">Box</span></div><div class="carousel-item"><img class="carousel-logo" src="assets/Microsoft_icon.svg.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">SharePoint</span></div><div class="carousel-item"><span class="carousel-label">Google Drive</span></div><div class="carousel-item"><span class="carousel-label">Dropbox</span></div><div class="carousel-item"><span class="carousel-label">AWS</span></div><div class="carousel-item"><span class="carousel-label">Supabase</span></div><div class="carousel-item"><span class="carousel-label">MuleSoft</span></div><div class="carousel-item"><span class="carousel-label">Samsara</span></div><div class="carousel-item"><span class="carousel-label">McLeod</span></div><div class="carousel-item" aria-hidden="true"><img class="carousel-logo" src="assets/netsuite.svg" alt="" loading="lazy" decoding="async"><span class="carousel-label">NetSuite</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Sage Intacct</span></div><div class="carousel-item" aria-hidden="true"><img class="carousel-logo" src="assets/Microsoft_icon.svg.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">Microsoft Dynamics</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Acumatica</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">QuickBooks</span></div><div class="carousel-item" aria-hidden="true"><img class="carousel-logo" src="assets/stripe.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">Stripe</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Authorize.net</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Bill.com</span></div><div class="carousel-item" aria-hidden="true"><img class="carousel-logo" src="assets/DOCU-60cafc67.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">DocuSign</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">PandaDoc</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Conga</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Adobe</span></div><div class="carousel-item" aria-hidden="true"><img class="carousel-logo" src="assets/twilio-logo-png-transparent.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">Twilio</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Dialpad</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Amazon Connect</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">RingCentral</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Five9</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">HubSpot</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Marketo</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Mailchimp</span></div><div class="carousel-item" aria-hidden="true"><img class="carousel-logo" src="assets/ADP-logo.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">ADP</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Workday</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Rippling</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Box</span></div><div class="carousel-item" aria-hidden="true"><img class="carousel-logo" src="assets/Microsoft_icon.svg.png" alt="" loading="lazy" decoding="async"><span class="carousel-label">SharePoint</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Google Drive</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Dropbox</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">AWS</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Supabase</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">MuleSoft</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">Samsara</span></div><div class="carousel-item" aria-hidden="true"><span class="carousel-label">McLeod</span></div></div>
+  </div>
+</section>
+
+<section class="section section-heavy" id="industries">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title"><strong>Industries</strong></div>
+    </div>
+    <div class="industry-grid" id="industry-grid"><div class="industry-card fade-in"><div class="industry-name">Financial Services</div><p class="industry-desc">Client management, deal tracking, and workflows for lenders, insurers, and financial advisors.</p></div><div class="industry-card fade-in"><div class="industry-name">Real Estate</div><p class="industry-desc">Pipeline visibility, commission tracking, and portfolio reporting for real estate teams.</p></div><div class="industry-card fade-in"><div class="industry-name">Manufacturing</div><p class="industry-desc">Sales forecasting, customer management, and operational reporting for manufacturers.</p></div><div class="industry-card fade-in"><div class="industry-name">Supply Chain &amp; Logistics</div><p class="industry-desc">Connect transport and back-office systems, track sales, and report across logistics operations.</p></div><div class="industry-card fade-in"><div class="industry-name">Home Services</div><p class="industry-desc">Estimating, quoting, and commission workflows for residential service businesses.</p></div><div class="industry-card fade-in"><div class="industry-name">Hospitality</div><p class="industry-desc">Guest communication, reservations, and booking integrations for hospitality teams.</p></div></div>
+  </div>
+</section>
+
+<section class="section section-heavy" id="clients">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">Our <strong>clients</strong></div>
+    </div>
+    <div class="clients-grid" id="clients-grid"><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 21l18 0" />
+  <path d="M3 10l18 0" />
+  <path d="M5 6l7 -3l7 3" />
+  <path d="M4 10l0 11" />
+  <path d="M20 10l0 11" />
+  <path d="M8 14l0 3" />
+  <path d="M12 14l0 3" />
+  <path d="M16 14l0 3" />
+</svg>
+36th Street Capital</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg>
+CityView</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg>
+Native Smart Properties</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg>
+Ethos Commercial</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 21c1.147 -4.02 1.983 -8.027 2 -12h6c.017 3.973 .853 7.98 2 12" />
+  <path d="M12.5 13h4.5c.025 2.612 .894 5.296 2 8" />
+  <path d="M9 5a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1" />
+  <path d="M3 21l19 0" />
+</svg>
+Prosoco</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 21c1.147 -4.02 1.983 -8.027 2 -12h6c.017 3.973 .853 7.98 2 12" />
+  <path d="M12.5 13h4.5c.025 2.612 .894 5.296 2 8" />
+  <path d="M9 5a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1" />
+  <path d="M3 21l19 0" />
+</svg>
+UHI</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+</svg>
+Guzman Energy</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+</svg>
+Heppner Group</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 21l18 0" />
+  <path d="M3 10l18 0" />
+  <path d="M5 6l7 -3l7 3" />
+  <path d="M4 10l0 11" />
+  <path d="M20 10l0 11" />
+  <path d="M8 14l0 3" />
+  <path d="M12 14l0 3" />
+  <path d="M16 14l0 3" />
+</svg>
+Core X Partners</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" />
+</svg>
+Verst Logistics</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" />
+</svg>
+Venezia Transport</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 21l18 0" />
+  <path d="M3 10l18 0" />
+  <path d="M5 6l7 -3l7 3" />
+  <path d="M4 10l0 11" />
+  <path d="M20 10l0 11" />
+  <path d="M8 14l0 3" />
+  <path d="M12 14l0 3" />
+  <path d="M16 14l0 3" />
+</svg>
+TCW</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12h-2c-.894 0 -1.662 -.857 -1.761 -2c-.296 -3.45 -.749 -6 -2.749 -6s-2.5 3.582 -2.5 8s-.5 8 -2.5 8s-2.452 -2.547 -2.749 -6c-.1 -1.147 -.867 -2 -1.763 -2h-2" />
+</svg>
+Cartesia</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" />
+</svg>
+Planes Companies</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z" />
+</svg>
+US Aviation Academy</div></div><div class="client-cell fade-in"><div class="client-name">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+  <path d="M13.5 6.5l4 4" />
+</svg>
+CEO.com</div></div></div>
+  </div>
+</section>
+
+<section class="section section-heavy" id="team">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">Who you'll <strong>work with</strong></div>
+    </div>
+    <div class="team-grid" id="team-grid"><div class="team-card fade-in"><img class="team-photo" src="assets/Mateo%20Solanas.jpeg" alt="Mateo Solanas" loading="lazy" decoding="async"><div class="team-name">Mateo Solanas</div><div class="team-role">Managing Partner</div></div><div class="team-card fade-in"><img class="team-photo" src="assets/Jonah%20Mann.jpeg" alt="Jonah Mann" loading="lazy" decoding="async"><div class="team-name">Jonah Mann</div><div class="team-role">Managing Partner</div></div><div class="team-card fade-in"><img class="team-photo" src="assets/Aida%20Lowe.jpeg" alt="Aida Lowe" loading="lazy" decoding="async"><div class="team-name">Aida Lowe</div><div class="team-role">Project Manager</div></div><div class="team-card fade-in"><img class="team-photo" src="assets/Erik%20Martin.jpeg" alt="Erik Martin" loading="lazy" decoding="async"><div class="team-name">Erik Martin</div><div class="team-role">Project Manager</div></div></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <div class="cta-text">
+        <div class="cta-headline">Make your systems <strong>work better together.</strong></div>
+        <p class="cta-sub">Tell us what your team needs. We’ll help you plan the next step.</p>
+        <a class="btn-large" id="cta-schedule" href="https://calendar.app.google/HsCMgJDZrYzJUjxv6">Schedule Time With Us &rarr;</a>
+      </div>
+      <div class="cta-mesh" aria-hidden="true"><canvas id="cta-mesh-canvas"></canvas></div>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
-  <div class="wrap foot">
-    <span>Ridgetech · Salesforce delivery</span>
-    <span><a href="mailto:admin@ridgetech.io">admin@ridgetech.io</a></span>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-logo" href="./" aria-label="Ridgetech">
+          <img class="footer-logo-img" src="assets/Ridgetech_Logo_FullLockup.png" alt="Ridgetech">
+          <span class="footer-logo-fallback">
+            <span class="footer-logo-box">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <polygon points="8,1 15,14 1,14" fill="#0a0a0a"/>
+                <line x1="4.5" y1="10.5" x2="11.5" y2="4"  stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>
+                <line x1="11.5" y1="10.5" x2="4.5" y2="4"  stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>
+              </svg>
+            </span>
+            <span class="footer-wordmark">Ridgetech</span>
+          </span>
+        </a>
+        <p class="footer-tagline">Scaling new heights in sales, service &amp; marketing technology.</p>
+      </div>
+
+      <div class="footer-right">
+        <nav class="footer-nav">
+          <a href="#solutions">Solutions</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#industries">Industries</a>
+          <a href="#team">Team</a>
+        </nav>
+        <div class="footer-badges">
+          <img class="footer-partner sf" src="assets/salesforce-partner-logo.png" alt="Salesforce Partner">
+          <img class="footer-partner claude" src="assets/claude-partner-network.svg" alt="Claude Partner Network">
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 Ridgetech &middot; Denver, CO</span>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="sms-terms.html">Messaging</a>
+        <a href="https://linkedin.com/company/ridgetech" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:hello@ridgetech.io">hello@ridgetech.io</a>
+      </div>
+    </div>
   </div>
 </footer>
 
+<script src="marketing-assets/site.0c294abe00ad.js" defer></script>
+
+<!-- ==========================================================
+     Mango: Salesforce Agentforce chatbot (Embedded Messaging)
+     Deployment: Ridgetech_Mango · chat bubble appears bottom right
+     ========================================================== -->
 <script>
-  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.rise').forEach(function (el, i) {
-      el.style.transitionDelay = (i % 4) * 70 + 'ms';
-      io.observe(el);
-    });
-  } else {
-    document.querySelectorAll('.rise').forEach(function (el) { el.classList.add('in'); });
-  }
-
-  function openMango() {
-    if (window.embeddedservice_bootstrap && window.embeddedservice_bootstrap.utilAPI) {
-      window.embeddedservice_bootstrap.utilAPI.launchChat();
-    } else {
-      alert('Chat widget not loaded. Paste the Embedded Service snippet above the closing </body> tag, then reload.');
-    }
-  }
-
   window.addEventListener('onEmbeddedMessagingReady', function () {
     console.log('Mango widget ready');
   });
@@ -357,14 +545,13 @@
     console.error('Mango bootstrap error', e);
   });
 </script>
-
-  <script type='text/javascript'>
+<script type='text/javascript'>
 	function initEmbeddedMessaging() {
 		try {
 			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
 
-			// NEW (optional): uncomment to hide the default round bubble and open chat only from your own buttons.
-			// If you do, also remove the "chat widget · bottom right" hint in the hero.
+			// Optional: uncomment to hide the default round bubble and open chat only from your own buttons
+			// (call embeddedservice_bootstrap.utilAPI.launchChat() from them).
 			// embeddedservice_bootstrap.settings.hideChatButtonOnLoad = true;
 
 			embeddedservice_bootstrap.init(
@@ -381,8 +568,5 @@
 	};
 </script>
 <script type='text/javascript' src='https://ridgetech--agentforce.sandbox.my.site.com/ESWRidgetechMango1786603861147/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
-
-
-
 </body>
 </html>
