@@ -16,4 +16,24 @@ added. It is served by GitHub Pages at https://shrutika-ridgetech.github.io/Ridg
 ## Updating the website
 
 Edit the website in `ridgetech-portal` (`apps/web/marketing`), build it there, then copy the new
-output here, make the paths relative again, and keep the Mango block in `index.html`.
+output here, make the paths relative again, and keep the Mango block and `webmcp-tools.js` script
+reference in `index.html`.
+
+## WebMCP testing
+
+`webmcp-tools.js` registers four tools in browsers that expose `document.modelContext` or the older
+`navigator.modelContext` API. Each tool reads the current public page and returns a source URL.
+
+| Tool | Example question |
+| --- | --- |
+| `read_services` | What Salesforce and AI services does Ridgetech offer? |
+| `read_integrations` | Does Ridgetech list NetSuite and Stripe integrations? |
+| `read_industries` | What does Ridgetech offer logistics companies? |
+| `get_contact_options` | How can I contact Ridgetech or schedule a consultation? |
+
+Enable WebMCP in a supported Chrome build, open the site, then use DevTools → Application → WebMCP.
+Each tool accepts `{}`. Run a tool and inspect the returned fields and source URL. A compatible
+browser agent can also discover these tools and use their results to answer the example questions.
+
+Chrome setup and testing documentation is at https://developer.chrome.com/docs/ai/webmcp and
+https://developer.chrome.com/docs/devtools/application/webmcp.
