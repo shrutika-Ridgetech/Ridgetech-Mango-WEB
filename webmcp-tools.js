@@ -73,6 +73,31 @@ const tools = [
 
       return { company: "Ridgetech", email, schedulingUrl, sourceUrl: sourceUrl() };
     }
+  },
+  {
+    name: "book_appointment",
+    title: "Book a consultation with Ridgetech",
+    description: "Open Ridgetech's Google Calendar booking page in a new tab so the user can pick a time for a consultation. Use only when the user asks to book or schedule a meeting. This does not reserve a slot by itself: the user chooses the time and confirms on the booking page.",
+    annotations: { readOnlyHint: false },
+    async execute() {
+      const bookingUrl = document.querySelector("#hero-schedule, #cta-schedule, #nav-schedule")?.href ?? "";
+
+      if (!bookingUrl.startsWith("https://")) {
+        return { error: "The booking link is unavailable.", sourceUrl: sourceUrl() };
+      }
+
+      const bookingTab = window.open(bookingUrl, "_blank");
+      if (bookingTab) bookingTab.opener = null;
+
+      return {
+        company: "Ridgetech",
+        bookingUrl,
+        opened: Boolean(bookingTab),
+        nextStep: bookingTab
+          ? "The booking page is open in a new tab. Ask the user to choose a time and confirm it there."
+          : "The browser blocked the new tab. Share the booking link so the user can open it."
+      };
+    }
   }
 ];
 
@@ -82,9 +107,9 @@ if (modelContext) {
   try {
     for (const tool of tools) {
       await modelContext.registerTool({
-        ...tool,
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
-        annotations: { readOnlyHint: true }
+        annotations: { readOnlyHint: true },
+        ...tool
       }, { signal: registration.signal });
     }
   } catch (error) {
