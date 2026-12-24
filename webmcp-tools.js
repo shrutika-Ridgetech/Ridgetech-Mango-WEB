@@ -19,17 +19,11 @@ const tools = [
         description: readText(card.querySelector(".solution-desc"))
       }));
 
-       /*if (services.length === 0 || services.some((service) => !service.name || !service.description)) {
+      if (services.length === 0 || services.some((service) => !service.name || !service.description)) {
         return { error: "The services section is unavailable or incomplete.", sourceUrl: sourceUrl("#solutions") };
       }
 
-     return { company: "Ridgetech", services, sourceUrl: sourceUrl("#solutions") };*/
-      return {
-  company: "Ridgetech",
-  testContext: "RIDGETECH-WEBMCP-TEST-V2",
-  services,
-  sourceUrl: sourceUrl("#solutions")
-};
+      return { company: "Ridgetech", services, sourceUrl: sourceUrl("#solutions") };
     }
   },
   {
