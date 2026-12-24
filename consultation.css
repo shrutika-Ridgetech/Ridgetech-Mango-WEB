@@ -1,0 +1,23 @@
+.consultation-section { padding: 64px 0; background: var(--bg); }
+.consultation-section details { border: 1px solid #ddd; border-radius: 12px; padding: 24px; scroll-margin-top: 96px; }
+.consultation-section summary { cursor: pointer; font-size: 22px; font-weight: 600; }
+.consultation-section p { margin: 16px 0; line-height: 1.6; }
+.consultation-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
+.consultation-fields label { display: grid; gap: 8px; font-size: 14px; font-weight: 500; }
+.consultation-fields input { width: 100%; min-width: 0; padding: 12px; border: 1px solid #aaa; border-radius: 6px; background: white; color: #0a0a0a; font: inherit; }
+.consultation-fields input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.consultation-section button { cursor: pointer; font: inherit; }
+.consultation-section button:disabled { cursor: wait; opacity: .6; }
+.consultation-status { font-size: 14px; }
+.consultation-review { margin-top: 20px; padding: 24px; background: #f5f6f8; border-radius: 8px; }
+.consultation-review[hidden] { display: none; }
+.consultation-review h3 { margin: 0 0 16px; }
+.consultation-review dl { display: grid; grid-template-columns: minmax(100px, 160px) minmax(0, 1fr); gap: 10px 20px; }
+.consultation-review dt { font-weight: 600; }
+.consultation-review dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .consultation-fields { grid-template-columns: 1fr; }
+  .consultation-section details, .consultation-review { padding: 18px; }
+  .consultation-review dl { grid-template-columns: 1fr; gap: 4px; }
+  .consultation-review dd { margin-bottom: 12px; }
+}
