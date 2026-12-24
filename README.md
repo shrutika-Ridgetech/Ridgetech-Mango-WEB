@@ -21,8 +21,11 @@ reference in `index.html`.
 
 ## WebMCP testing
 
-`webmcp-tools.js` registers four tools in browsers that expose `document.modelContext` or the older
-`navigator.modelContext` API. Each tool reads the current public page and returns a source URL.
+`webmcp-tools.js` registers five tools in browsers that expose `document.modelContext` or the older
+`navigator.modelContext` API. The first four are read-only: each reads the current public page and
+returns a source URL. `book_appointment` opens the Google Calendar booking page from the page's
+"Schedule time with us" link in a new tab; the visitor picks a time and confirms there. If the
+browser blocks the new tab, the tool returns the booking link instead.
 
 | Tool | Example question |
 | --- | --- |
@@ -30,6 +33,7 @@ reference in `index.html`.
 | `read_integrations` | Does Ridgetech list NetSuite and Stripe integrations? |
 | `read_industries` | What does Ridgetech offer logistics companies? |
 | `get_contact_options` | How can I contact Ridgetech or schedule a consultation? |
+| `book_appointment` | Book a consultation with Ridgetech. |
 
 Enable WebMCP in a supported Chrome build, open the site, then use DevTools → Application → WebMCP.
 Each tool accepts `{}`. Run a tool and inspect the returned fields and source URL. A compatible
