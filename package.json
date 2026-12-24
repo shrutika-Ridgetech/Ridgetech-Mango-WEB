@@ -1,0 +1,12 @@
+{
+  "name": "ridgetech-webmcp-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "test": "node --experimental-vm-modules --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}
