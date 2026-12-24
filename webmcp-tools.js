@@ -23,7 +23,13 @@ const tools = [
         return { error: "The services section is unavailable or incomplete.", sourceUrl: sourceUrl("#solutions") };
       }
 
-      return { company: "Ridgetech", services, sourceUrl: sourceUrl("#solutions") };
+      /*return { company: "Ridgetech", services, sourceUrl: sourceUrl("#solutions") };*/
+      return {
+  company: "Ridgetech",
+  testContext: "RIDGETECH-WEBMCP-TEST-V2",
+  services,
+  sourceUrl: sourceUrl("#solutions")
+};
     }
   },
   {
