@@ -60,6 +60,35 @@ and verify the real page's booking-link delegation, missing or invalid links, ex
 tools and absence of the duplicate form. They do not verify a particular ChatGPT/Claude browser
 integration or create appointments.
 
+## Actual tool-call logs
+
+Every registered tool's `execute()` callback is wrapped with logging. Open DevTools → Console and
+filter for `[Ridgetech WebMCP]`. Each call prints a starting record and a final record, including a
+unique ID, tool name, actual input and output snapshots, status, timestamps, duration and page URL.
+`completed` means the callback returned; it does not mean a consultation was booked. Returned
+error payloads use `tool_error`, exceptions use `error`, and an AbortError uses `cancelled`.
+
+To inspect or clear the stored history in that page's Console:
+
+```js
+window.ridgetechWebMCP.getLogs()
+window.ridgetechWebMCP.clearLogs()
+```
+
+The latest 100 calls are kept in this tab's session storage and restored when Ridgetech reloads.
+Enable Console's **Preserve log** before testing `book_appointment`, because it navigates to Google.
+Google's page cannot read Ridgetech's stored history; return to Ridgetech in the same tab to inspect
+it. If the page unloads before a callback finishes, its saved entry can remain `running`; that is
+evidence of a started call, not a successful result. If storage is blocked, in-memory logging still
+works until the page unloads. No logs are sent to a server.
+
+These records prove that the tool callback ran, not which client invoked it. WebMCP does not give
+this wrapper a verified ChatGPT/Claude identity. DevTools manual runs also create records, while
+ordinary link clicks, DOM reading and browser typing do not. Schema-invalid calls rejected by the
+browser before `execute()` are also outside this wrapper; inspect DevTools' native WebMCP panel
+for those. Correlate the timestamp and tool name with the agent's activity in the same browser/tab.
+Logs from an agent running in a separate browser will not appear in your local browser.
+
 See [WEBMCP-GUIDE.md](WEBMCP-GUIDE.md),
 [Chrome setup](https://developer.chrome.com/docs/ai/webmcp) and
 [DevTools testing](https://developer.chrome.com/docs/devtools/application/webmcp).

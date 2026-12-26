@@ -1,5 +1,97 @@
 const modelContext = document.modelContext ?? navigator.modelContext;
 
+const logStorageKey = "ridgetech.webmcp.invocations.v1";
+const maxLogEntries = 100;
+
+function logSnapshot(value) {
+  if (value === undefined) return null;
+  try {
+    return JSON.parse(JSON.stringify(value));
+  } catch {
+    return "[Value could not be serialized for logging]";
+  }
+}
+
+function readInvocationLogs() {
+  try {
+    const stored = JSON.parse(window.sessionStorage.getItem(logStorageKey) ?? "[]");
+    return Array.isArray(stored)
+      ? stored.filter((entry) => entry && typeof entry === "object" && typeof entry.id === "string").slice(-maxLogEntries)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+const invocationLogs = readInvocationLogs();
+let logSequence = 0;
+
+function publishInvocationLog(entry) {
+  // Storage and console failures must never prevent a tool from running.
+  try {
+    window.sessionStorage.setItem(logStorageKey, JSON.stringify(invocationLogs));
+  } catch { /* The in-memory log still works when browser storage is unavailable. */ }
+
+  try {
+    console.info(`[Ridgetech WebMCP] ${entry.status}: ${entry.tool}`, logSnapshot(entry));
+  } catch { /* Logging is diagnostic and must not change the tool's outcome. */ }
+}
+
+window.ridgetechWebMCP = Object.freeze({
+  getLogs() {
+    return logSnapshot(invocationLogs);
+  },
+  clearLogs() {
+    invocationLogs.length = 0;
+    try {
+      window.sessionStorage.removeItem(logStorageKey);
+    } catch { /* Clearing the in-memory log does not require storage access. */ }
+  }
+});
+
+function withInvocationLogging(tool) {
+  return {
+    ...tool,
+    async execute(...args) {
+      const start = performance.now();
+      const entry = {
+        id: window.crypto?.randomUUID?.() ?? `${Date.now()}-${++logSequence}`,
+        tool: tool.name,
+        startedAt: new Date().toISOString(),
+        finishedAt: null,
+        durationMs: null,
+        pageUrl: window.location.href,
+        status: "running",
+        input: logSnapshot(args[0] ?? {}),
+        output: null,
+        error: null
+      };
+      invocationLogs.push(entry);
+      if (invocationLogs.length > maxLogEntries) invocationLogs.shift();
+      // Save before execute() so a booking navigation leaves evidence of the call.
+      publishInvocationLog(entry);
+
+      try {
+        const output = await tool.execute.apply(this, args);
+        entry.output = logSnapshot(output);
+        entry.status = output && (output.error || output.isError === true) ? "tool_error" : "completed";
+        return output;
+      } catch (error) {
+        entry.status = error?.name === "AbortError" ? "cancelled" : "error";
+        entry.error = {
+          name: error?.name ?? "Error",
+          message: error?.message ?? String(error)
+        };
+        throw error;
+      } finally {
+        entry.finishedAt = new Date().toISOString();
+        entry.durationMs = Math.round((performance.now() - start) * 100) / 100;
+        publishInvocationLog(entry);
+      }
+    }
+  };
+}
+
 function readText(element) {
   return element?.textContent.replace(/\s+/g, " ").trim() ?? "";
 }
@@ -141,7 +233,7 @@ if (modelContext) {
       await modelContext.registerTool({
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
         annotations: { readOnlyHint: true },
-        ...tool
+        ...withInvocationLogging(tool)
       }, { signal: registration.signal });
     }
   } catch (error) {
