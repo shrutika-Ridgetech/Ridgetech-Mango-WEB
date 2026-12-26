@@ -10,7 +10,6 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="marketing-assets/site.ee03629fdd69.css">
-<link rel="stylesheet" href="consultation.css">
 <noscript><style>.fade-in{opacity:1;transform:none}</style></noscript>
 <style>
   /* ---- Mango (Agentforce) chat window: bigger, rounded, soft shadow ---- */
@@ -480,43 +479,6 @@ CEO.com</div></div></div>
       </div>
       <div class="cta-mesh" aria-hidden="true"><canvas id="cta-mesh-canvas"></canvas></div>
     </div>
-  </div>
-</section>
-
-<section class="consultation-section" id="consultation" aria-label="Prepare a consultation">
-  <div class="container">
-    <details id="consultation-details">
-      <summary>Prepare your consultation</summary>
-      <p>Review your contact details and preferred time here. This step does not send your details or reserve a meeting. Choose an available time and complete your booking on Google Calendar.</p>
-      <form id="consultation-form">
-        <div class="consultation-fields">
-          <label>Full name<input name="full_name" autocomplete="name" minlength="2" maxlength="120" required></label>
-          <label>Company<input name="company" autocomplete="organization" maxlength="160" required></label>
-          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-          <label>Phone with country code<input name="phone" type="tel" autocomplete="tel" placeholder="+1 303 555 0123" maxlength="32" required></label>
-          <label>Preferred date<input name="preferred_date" type="date" required></label>
-          <label>Preferred time<input name="preferred_time" type="time" required></label>
-          <label>Time zone<input name="time_zone" list="consultation-time-zones" placeholder="America/Denver" maxlength="100" required></label>
-        </div>
-        <datalist id="consultation-time-zones">
-          <option value="America/Denver"></option>
-          <option value="America/New_York"></option>
-          <option value="America/Chicago"></option>
-          <option value="America/Los_Angeles"></option>
-          <option value="Asia/Kolkata"></option>
-          <option value="Europe/London"></option>
-        </datalist>
-        <button class="btn-primary" id="consultation-prepare" type="submit" disabled>Review details &rarr;</button>
-      </form>
-      <p class="consultation-status" id="consultation-status" role="status" aria-live="polite">Your details stay on this page. You will need to enter the requested details on Google's booking page.</p>
-      <div class="consultation-review" id="consultation-review" hidden>
-        <h3>Review your consultation details</h3>
-        <dl id="consultation-summary"></dl>
-        <p>Your preferred time has not been checked for availability. Your appointment is confirmed only after you finish booking on Google Calendar.</p>
-        <a class="btn-primary" id="consultation-continue" href="https://calendar.app.google/HsCMgJDZrYzJUjxv6" target="_blank" rel="noopener noreferrer">Choose a time on Google Calendar &rarr;</a>
-      </div>
-      <noscript><p>To book, <a href="https://calendar.app.google/HsCMgJDZrYzJUjxv6">open the Google Calendar booking page</a>.</p></noscript>
-    </details>
   </div>
 </section>
 

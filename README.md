@@ -16,83 +16,50 @@ added. It is served by GitHub Pages at https://shrutika-ridgetech.github.io/Ridg
 ## Updating the website
 
 Edit the website in `ridgetech-portal` (`apps/web/marketing`), build it there, then copy the new
-output here, make the paths relative again, and keep the Mango block, consultation section,
-`consultation.css` stylesheet and `webmcp-tools.js` script reference in `index.html`.
-Keep `consultation.js`, which is imported by `webmcp-tools.js`.
+output here, make the paths relative again, and keep the Mango block and `webmcp-tools.js` script
+reference in `index.html`.
 
 ## WebMCP testing
 
-`webmcp-tools.js` registers six tools in browsers that expose `document.modelContext` or the older
-`navigator.modelContext` API. The first four read the current public page and return a source URL.
-`get_booking_options` explains the booking requirements and hosted-scheduler capabilities.
-`book_appointment` fills a visible consultation review with the visitor's contact information and
-preferred time. It does **not** send the details, check live availability or reserve a meeting.
-The visitor follows the Google Calendar link, selects an available time, enters the requested
-details there and confirms. This also works through the on-page form without WebMCP.
+`webmcp-tools.js` registers six tools in supported browsers. The four information tools read the
+current public page. `get_booking_options` returns the existing Google booking link and explains
+where to select times and enter contact details. `book_appointment` clicks the existing
+“Let's Talk” link, following the same flow as the “Schedule time with us” buttons.
+
+There is no separate consultation form. All six tools accept `{}`. Contact details and appointment
+times are entered on Google's existing booking page, which owns its live availability and booking
+form. The website does not collect these details again or try to prefill a cross-origin form.
 
 | Tool | Example question |
 | --- | --- |
 | `read_services` | What Salesforce and AI services does Ridgetech offer? |
 | `read_integrations` | Does Ridgetech list NetSuite and Stripe integrations? |
 | `read_industries` | What does Ridgetech offer logistics companies? |
-| `get_contact_options` | How can I contact Ridgetech or schedule a consultation? |
-| `get_booking_options` | What information do you need to prepare a consultation? Can this tool reserve a slot? |
-| `book_appointment` | Prepare a consultation for Example Visitor at Example Company, visitor@example.com, +1 303 555 0123, on January 15, 2099 at 14:30 in America/Denver. |
+| `get_contact_options` | How can I contact Ridgetech? |
+| `get_booking_options` | Where can I select a time and enter my booking details? |
+| `book_appointment` | Open Ridgetech's existing booking flow so I can book a call. |
 
 Enable WebMCP in a supported Chrome build, open the site, then use DevTools → Application → WebMCP.
-The five read-only tools accept `{}`. Select `book_appointment` and supply the following input
-(replace the sample date with your preferred future date):
+Run `get_booking_options` with `{}` and inspect the returned Google booking URL. Run
+`book_appointment` with `{}`; it should follow the existing Let's Talk link rather than display
+another form. A navigation can cause the browser's tool API to return `null`; inspect the resulting
+page to verify that Google's scheduler opened.
 
-```json
-{
-  "full_name": "Example Visitor",
-  "company": "Example Company",
-  "email": "visitor@example.com",
-  "phone": "+1 303 555 0123",
-  "preferred_date": "2099-01-15",
-  "preferred_time": "14:30",
-  "time_zone": "America/Denver"
-}
-```
+After navigation, these Ridgetech tools unload. A capable browser agent can continue by reading
+Google's page, selecting a live slot and filling the form shown there. This is browser interaction,
+not a successful reservation by the Ridgetech WebMCP tool. Only report a booking as successful after
+Google displays confirmation. Do not make real test bookings or send invitations without approval.
 
-All seven fields are required. Names and contact fields have length limits; phone numbers need a
-country code. The date must be real, the time must use 24-hour `HH:mm` format, and the time zone
-must be an IANA identifier. The preferred local date/time must be in the future. This validation
-does not check Google's availability or resolve daylight-saving-time ambiguity: the preference
-is only a request for the later scheduling step.
+The tool returns `bookingConfirmed: false` if a result is delivered before navigation. It does not
+check availability, submit Google's form, or transfer contact information. JavaScript on the
+Ridgetech domain cannot directly control Google's cross-origin page. An API-backed reservation
+tool remains a separate possible integration.
 
-Expected response: `status: "requires_scheduler_confirmation"`, `bookingConfirmed: false`,
-`availabilityChecked: false`, `detailsSent: false`, plus the normalized request and booking link.
-The review opens on the page. Neither running the tool nor reviewing the form books anything.
-Do not report an appointment as confirmed based on this response.
+With Node.js 26 or later, run `npm ci` and `npm test`. The tests simulate WebMCP registration in jsdom
+and verify the real page's booking-link delegation, missing or invalid links, existing information
+tools and absence of the duplicate form. They do not verify a particular ChatGPT/Claude browser
+integration or create appointments.
 
-Try an invalid email, a missing company, an impossible date, a past time or an invalid time zone.
-Expect `status: "invalid_input"` and field errors. A browser may reject schema-invalid arguments
-before execution. Edit a field after a successful review; the old review should disappear until
-you review again. Check DevTools' invocation log for the exact input and output; an agent saying
-it called a tool is not execution evidence.
-
-Contact details are held in the current page only: no local/session storage, URL parameters,
-analytics calls or backend submissions are added by the consultation code. They are returned to
-the calling agent and displayed for review. Google's booking form is separate, so details need
-to be entered there. Configure company and phone questions on that booking form if required.
-
-### Automated checks
-
-With Node.js 26 or later, run `npm ci` and `npm test`. The tests load the actual HTML and ES modules
-in jsdom, simulate WebMCP registration, and exercise successful review, invalid inputs, time-zone
-validation, manual form use, text escaping and unavailable links. They do not verify Chrome's
-native WebMCP implementation or a particular ChatGPT/Claude browser integration.
-
-### Direct booking later
-
-Actual `get_available_slots` and `confirm_booking` tools need a server and scheduling-provider API.
-Use the same backend for the normal UI and the tools. Return provider-issued slot IDs, recheck
-availability on booking, prevent duplicate requests, and return a real provider booking ID only
-after successful confirmation. Keep calendar credentials on the server. A static GitHub Pages
-site and a public Google booking URL alone do not provide this backend.
-
-Suggested tools and documentation are in [WEBMCP-GUIDE.md](WEBMCP-GUIDE.md).
-
-Chrome setup and testing documentation is at https://developer.chrome.com/docs/ai/webmcp and
-https://developer.chrome.com/docs/devtools/application/webmcp.
+See [WEBMCP-GUIDE.md](WEBMCP-GUIDE.md),
+[Chrome setup](https://developer.chrome.com/docs/ai/webmcp) and
+[DevTools testing](https://developer.chrome.com/docs/devtools/application/webmcp).

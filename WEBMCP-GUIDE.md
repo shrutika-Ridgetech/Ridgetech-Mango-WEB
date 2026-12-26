@@ -15,11 +15,21 @@ misinterpretation, but the implementation still needs correct data and a working
 For Ridgetech's present implementation:
 
 1. A compatible client visits the site and discovers the registered tools.
-2. It calls `get_booking_options` to read requirements and capability limits.
-3. It asks the visitor for missing details and calls `book_appointment` with structured input.
-4. The tool uses the same validation and review renderer as the manual form.
-5. The visitor completes the separate Google booking page. Only that scheduler can confirm the
-   meeting in this version. Contact details are not transferred automatically.
+2. It calls `get_booking_options` to find the existing Google booking page.
+3. It calls `book_appointment` with `{}`, which clicks the existing Let's Talk link.
+4. On Google's page, a capable browser agent can read the live slots, ask for any missing visitor
+   details and fill the existing contact form using browser interaction.
+5. The visitor or an authorized agent completes the Book action there and checks Google's
+   confirmation. The Ridgetech tool itself does not reserve a time.
+
+There is no duplicate consultation form or local contact-details schema. A tool should wrap the
+existing operation it actually performs. Opening a booking page needs no attendee inputs; entering
+a reservation through a future scheduling API would need a schema for that API operation.
+
+Google's page has a different origin. Ridgetech's page JavaScript cannot directly inspect or fill
+its fields. An embedded Google page does not remove this boundary. A browser agent that can
+operate across page navigation can continue with normal browser actions.
+See [the browser same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy).
 
 ## Useful additions, in order
 
@@ -29,7 +39,7 @@ For Ridgetech's present implementation:
 | Explain integrations | `read_integrations` (implemented) | None | Published platform list; do not infer certifications or support guarantees |
 | Explain industry work | `read_industries` (implemented) | None | Published industry descriptions |
 | Find contact details | `get_contact_options` (implemented) | None | Public email and scheduler link |
-| Prepare consultation | `get_booking_options`, `book_appointment` (implemented) | Visitor details, preferred local date/time and time zone | Visible review; final booking on Google |
+| Open the existing booking flow | `get_booking_options`, `book_appointment` (implemented) | None | The existing Let's Talk link; choose times and complete the contact form on Google |
 | Find proof of expertise | `search_case_studies` | Service, industry or problem | Approved case studies with source URLs, dates and verified outcomes |
 | Answer product/service questions | `search_faq` | Question or topic | Maintained FAQ content; return no result when an answer is unavailable |
 | Explain pricing | `read_pricing` | Service or package | Approved prices, currency, conditions and effective date; avoid invented quotes |

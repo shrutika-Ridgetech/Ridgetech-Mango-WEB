@@ -1,5 +1,3 @@
-import { consultationSchema, getBookingOptions, prepareConsultation } from "./consultation.js";
-
 const modelContext = document.modelContext ?? navigator.modelContext;
 
 function readText(element) {
@@ -8,6 +6,20 @@ function readText(element) {
 
 function sourceUrl(fragment = "") {
   return new URL(fragment, window.location.href).href;
+}
+
+function getBookingLink() {
+  const link = document.querySelector("#nav-schedule, #hero-schedule, #cta-schedule");
+  if (!link) return null;
+
+  try {
+    const url = new URL(link.href);
+    if (url.protocol === "https:" && ["calendar.app.google", "calendar.google.com"].includes(url.hostname)) {
+      return link;
+    }
+  } catch { /* Return an unavailable result if the existing booking link is invalid. */ }
+
+  return null;
 }
 
 const tools = [
@@ -78,20 +90,45 @@ const tools = [
   },
   {
     name: "get_booking_options",
-    title: "Read consultation booking requirements",
-    description: "Read the required consultation details and Google Calendar booking link. Explains that live slots and final confirmation are handled on Google's booking page, not by this tool.",
+    title: "Read Ridgetech booking options",
+    description: "Find the existing Let's Talk / Schedule time with us booking page. Live available times and contact fields are on that Google Calendar page.",
     async execute() {
-      return { ...getBookingOptions(), sourceUrl: sourceUrl("#consultation") };
+      const link = getBookingLink();
+      if (!link) {
+        return { status: "unavailable", error: "The existing booking link is unavailable.", sourceUrl: sourceUrl() };
+      }
+
+      return {
+        company: "Ridgetech",
+        bookingUrl: link.href,
+        availabilitySource: "Google Calendar booking page",
+        contactFormLocation: "Google Calendar booking page",
+        nextStep: "Use book_appointment to follow the existing Let's Talk link. On the Google page, select a live available time, fill its contact form with the visitor's details, and complete booking there. An agent needs browser interaction to do those steps; these website tools do not control Google's form.",
+        sourceUrl: sourceUrl()
+      };
     }
   },
   {
     name: "book_appointment",
-    title: "Prepare a consultation with Ridgetech",
-    description: "Prepare the visitor's consultation details in the page's review form when asked to book a meeting. Ask for missing required fields. The preferred time is not a verified slot. This tool neither sends the details nor reserves a meeting; the visitor must complete Google's booking page.",
-    inputSchema: consultationSchema,
+    title: "Open Ridgetech's existing booking page",
+    description: "Follow the same Let's Talk / Schedule time with us link as a visitor. Use when asked to book a call. After navigation, use browser interaction on Google's booking page to choose an available time and enter the visitor's contact details. This tool opens the booking flow; it does not reserve a slot or fill Google's form.",
     annotations: { readOnlyHint: false },
-    async execute(input) {
-      return prepareConsultation(input);
+    async execute() {
+      const link = getBookingLink();
+      if (!link) {
+        return { status: "unavailable", bookingConfirmed: false, error: "The existing booking link is unavailable.", sourceUrl: sourceUrl() };
+      }
+
+      const bookingUrl = link.href;
+      link.click();
+
+      return {
+        company: "Ridgetech",
+        status: "booking_page_requested",
+        bookingUrl,
+        bookingConfirmed: false,
+        nextStep: "Continue on Google's booking page: select an available time, enter the visitor's details in its contact form, and complete booking. Report success only after Google's confirmation."
+      };
     }
   }
 ];
