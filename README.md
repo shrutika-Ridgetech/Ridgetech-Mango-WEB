@@ -80,7 +80,7 @@ Enable Console's **Preserve log** before testing `book_appointment`, because it 
 Google's page cannot read Ridgetech's stored history; return to Ridgetech in the same tab to inspect
 it. If the page unloads before a callback finishes, its saved entry can remain `running`; that is
 evidence of a started call, not a successful result. If storage is blocked, in-memory logging still
-works until the page unloads. No logs are sent to a server.
+works until the page unloads. The full input/output history stays in the browser. A separate Google Sheets logger sends only tool name, status, timing, page path, call ID, browser session ID and response kind to the configured receiver; it never sends input/output snapshots or raw error messages. See [Google Sheets tracking](tracking/README.md) for deployment and verification.
 
 These records prove that the tool callback ran, not which client invoked it. WebMCP does not give
 this wrapper a verified ChatGPT/Claude identity. DevTools manual runs also create records, while

@@ -3,6 +3,60 @@ const modelContext = document.modelContext ?? navigator.modelContext;
 const logStorageKey = "ridgetech.webmcp.invocations.v1";
 const maxLogEntries = 100;
 
+// Production Apps Script URL. The deployment must allow anonymous access.
+// This is a public write-only address, never a Google API key or access token.
+const sheetLoggerEndpoint = "https://script.google.com/macros/s/AKfycbyEEJ4bbn51zbR_ArjXHkBhDYpOxGpSsbGPfwhJ0azfd3ywV5_OLBZQ5keuKYuPE4JIHQ/exec";
+const sheetLoggerSessionKey = "ridgetech.webmcp.sheet-session.v1";
+
+function createSheetLoggerSession() {
+  try {
+    const saved = window.sessionStorage.getItem(sheetLoggerSessionKey);
+    if (saved && /^[a-zA-Z0-9._-]{8,120}$/.test(saved)) return saved;
+  } catch { /* Storage may be blocked. */ }
+  const id = window.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  try {
+    window.sessionStorage.setItem(sheetLoggerSessionKey, id);
+  } catch { /* An in-memory session still works for this page. */ }
+  return id;
+}
+
+const sheetLoggerSessionId = createSheetLoggerSession();
+
+function sendInvocationToSheet(entry) {
+  try {
+    if (!sheetLoggerEndpoint) return;
+    const endpoint = new URL(sheetLoggerEndpoint);
+    if (endpoint.origin !== "https://script.google.com" ||
+        !/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint.pathname)) return;
+    const page = new URL(window.location.href);
+    const payload = {
+      version: 1,
+      id: entry.id,
+      sessionId: sheetLoggerSessionId,
+      tool: entry.tool,
+      status: entry.status,
+      startedAt: entry.startedAt,
+      finishedAt: entry.finishedAt,
+      durationMs: entry.durationMs,
+      pageUrl: page.origin + page.pathname,
+      responseKind: entry.status === "running" ? "none" :
+        entry.output === null ? "null" :
+        Array.isArray(entry.output) ? "array" : typeof entry.output
+    };
+    // A simple cross-origin POST avoids a CORS preflight. Its opaque response
+    // cannot confirm delivery: check the Sheet. No inputs or outputs are sent.
+    void window.fetch(endpoint.href, {
+      method: "POST",
+      mode: "no-cors",
+      credentials: "omit",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+      redirect: "follow"
+    }).catch(() => { /* Telemetry must never break the tool. */ });
+  } catch { /* Telemetry must never break the tool. */ }
+}
+
 function logSnapshot(value) {
   if (value === undefined) return null;
   try {
@@ -35,6 +89,8 @@ function publishInvocationLog(entry) {
   try {
     console.info(`[Ridgetech WebMCP] ${entry.status}: ${entry.tool}`, logSnapshot(entry));
   } catch { /* Logging is diagnostic and must not change the tool's outcome. */ }
+
+  sendInvocationToSheet(entry);
 }
 
 window.ridgetechWebMCP = Object.freeze({
