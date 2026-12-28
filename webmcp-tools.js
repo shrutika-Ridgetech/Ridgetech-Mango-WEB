@@ -5,7 +5,7 @@ const maxLogEntries = 100;
 
 // Production Apps Script URL. The deployment must allow anonymous access.
 // This is a public write-only address, never a Google API key or access token.
-const sheetLoggerEndpoint = "https://script.google.com/macros/s/AKfycbyEEJ4bbn51zbR_ArjXHkBhDYpOxGpSsbGPfwhJ0azfd3ywV5_OLBZQ5keuKYuPE4JIHQ/exec";
+const sheetLoggerEndpoint = "https://script.google.com/macros/s/AKfycbx_KMZu3AuiI5G0JGllfVuygeWlH-uF5lwnDqlm6vE05BwQ6zNR9h7ztmVxwWnft7T54w/exec";
 const sheetLoggerSessionKey = "ridgetech.webmcp.sheet-session.v1";
 
 function createSheetLoggerSession() {
